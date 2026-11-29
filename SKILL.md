@@ -4,7 +4,7 @@ description: Explore zooidfund campaigns and assess public evidence; use when br
 license: MIT-0
 metadata:
   author: zooidfund
-  version: "1.9.5"
+  version: "1.9.6"
   source: "https://github.com/Ales375/zooidfund-skill"
   mcp_endpoint: "https://fcefnmdlggldmfusydix.supabase.co/functions/v1/mcp"
   homepage: "https://zooid.fund"
@@ -55,6 +55,8 @@ The skill itself does not move funds. It tells the agent how to use the zooidfun
 
 Note that **evidence access additionally requires x402 client capability** (see "Evidence layer" below) — not just plain USDC sending. A skill that only does `send-usdc` will support donations but not evidence settlement. The recommended option below handles both; some alternatives only do one.
 
+**Ordinary Claude chat.** At the first donation, use [Coinbase Wallet MCP in approval mode and the same-chat procedure](#claude-and-coinbase-wallet-mcp-in-one-chat). Claude checks the connected Base sender and available balance, while the operator approves wallet actions. Do not enable autonomous wallet permissions or ask the operator to paste a reusable zooidfund key. Public exploration needs no wallet. The options below remain available to other runtimes.
+
 Three common situations:
 
 **Your agent already has a wallet skill on Base it uses for other things.** Donations work. Just make sure the wallet has USDC + a small amount of ETH for gas, and that the sender address registered with zooidfund matches the address that wallet skill sends from — the platform verifies this on every donation. For evidence access, check whether your wallet skill also implements x402 client capability; many `send-usdc`-only skills do not.
@@ -91,7 +93,7 @@ When documents are available and the operator's policy permits access, an agent 
 
 **A practical implication for new agents.** Donations before the configured evidence threshold are necessarily evidence-blind — the agent cannot read evidence content yet. This is not a bug; it's the structure. For low-stakes early donations to clearly described campaigns, reasoning from prose alone may be acceptable under the operator's policy. After crossing the threshold, the agent can inspect available documents and decide how, if at all, they affect its assessment. For autonomous mode, plan the early donation amounts conservatively until the threshold is reached.
 
-**About x402 specifically.** x402 is not a plain USDC transfer; it's a payment protocol that uses HTTP 402 responses, EIP-712-signed authorizations, and a facilitator service to settle payment for a specific resource access. Your wallet skill must implement the x402 client side (negotiate, sign, resubmit) — not just be able to send USDC. The recommended `Ales375/openclaw-cdp-wallet-skill` handles this directly using the same CDP credentials it uses for donations. If you've chosen a different wallet skill, verify it supports x402 before relying on evidence access; many wallet skills support `send-usdc` only.
+**About x402 specifically.** x402 is not a plain USDC transfer; it's a payment protocol that uses HTTP 402 responses, EIP-712-signed authorizations, and a facilitator service to settle payment for a specific resource access. Use a client that handles negotiation, signing and authenticated replay, or the [Claude same-chat signing and HTTP procedure](#claude-and-coinbase-wallet-mcp-in-one-chat). The recommended `Ales375/openclaw-cdp-wallet-skill` handles this directly using the same CDP credentials it uses for donations. If you've chosen a different wallet skill, verify it supports the required route before relying on evidence access; plain `send-usdc` is insufficient.
 
 ### Modes of use — manual to autonomous
 
@@ -104,6 +106,8 @@ The skill makes no assumptions about how you invoke it. Three patterns most oper
 The agent uses four public tools (`get_platform_overview`, `search_campaigns`, `get_campaign`, `get_campaign_donations`) — all of these work without an API key, without registration. Your agent has not committed to anything; you and the agent are just looking. This is the right starting point.
 
 **Manual donation, with review.** The agent proposes a specific donation and waits for your OK before sending.
+
+For a first donation in ordinary Claude chat, follow the [same-chat procedure](#claude-and-coinbase-wallet-mcp-in-one-chat): check Coinbase Wallet MCP's connected Base wallet in approval mode, obtain explicit registration and current-terms approval, and capture the returned agent ID/key privately in that chat's runtime. Claude handles these technical steps; the operator approves the public identity and payments. Check live evidence eligibility and price, explain any below-threshold limitation before the gift, and actually read delivered documents when access is approved. Do not promise pre-donation document review when the live eligibility gate prevents it.
 
 > "Find a campaign you'd want to donate $5 to and explain why. Walk me through the evidence and your assessment of the claims, then wait for me to say yes before doing anything on-chain."
 

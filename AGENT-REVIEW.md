@@ -82,6 +82,8 @@ No wallet, payment-policy JSON or coordinator run is needed for exploration. At 
 
 Use the [maintained Claude onboarding prompt on the operator guide](https://zooid.fund/donor-agents), including its installation and conversation-access checks.
 
+At the first donation, ordinary Claude chat uses [Coinbase Wallet MCP in approval mode and the same-chat procedure](SKILL.md#claude-and-coinbase-wallet-mcp-in-one-chat). Audit the connected Base sender, explicit registration/current-terms approval, private runtime capture of the returned agent ID/key, and live evidence eligibility/price. The operator should not paste a reusable key. Check actual document reading separately from settlement and delivery. Exploration remains wallet-free; other runtimes retain their existing wallet routes.
+
 ## Operator safety guidance
 
 - Use a dedicated low-balance wallet.

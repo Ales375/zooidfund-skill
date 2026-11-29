@@ -48,6 +48,10 @@ git -c core.autocrlf=false archive --format=zip --prefix=zooidfund/ --output=zoo
 
 Publish the ZIP with `zooidfund-1.9.5.manifest.json`. The tag target, archive commit comment and manifest source must name the same reviewed commit, not a later merge/squash commit; verify the ZIP hash. Releases is authoritative for available downloads. Publish and anonymously verify both packages before merging README/site changes that advertise them.
 
+### Maintainer candidate: 1.9.6
+
+The working skill is the unpublished 1.9.6 candidate; the official installation download above remains 1.9.5 until a separately approved release. Build the candidate from its reviewed commit using the same file whitelist, naming the local files `zooidfund-1.9.6.zip` and `zooidfund-1.9.6.manifest.json`. Verify the archive commit comment, manifest source commit, ZIP SHA-256 and every packaged file against that commit. Do not overwrite the 1.9.5 assets or advertise a 1.9.6 download before publication and anonymous verification.
+
 ### OpenClaw
 
 ```sh
@@ -74,7 +78,9 @@ Clone the directory containing `SKILL.md` into whatever skills path your runtime
 
 Any USDC-on-Base sender skill your agent already uses, or a new one if it doesn't have one. The zooidfund skill hands off to it for the actual transfer.
 
-If your agent has no wallet skill yet, [`Ales375/openclaw-cdp-wallet-skill`](https://github.com/Ales375/openclaw-cdp-wallet-skill) is the most direct option — three env vars, a CDP server wallet held in Coinbase's TEEs, no interactive auth. Other options work equally: OnchainKit-based skills, viem EOA skills, Hermes PayGuard for Circle-managed wallets, custom CDP SDK wrappers, hosted services like Bankr.
+For ordinary Claude chat, use Coinbase Wallet MCP in approval mode and the [same-chat procedure](SKILL.md#claude-and-coinbase-wallet-mcp-in-one-chat). Claude checks the connected Base wallet and handles the technical setup; you approve wallet actions. Do not enable autonomous permissions or paste a reusable zooidfund key.
+
+For other runtimes without a wallet skill, [`Ales375/openclaw-cdp-wallet-skill`](https://github.com/Ales375/openclaw-cdp-wallet-skill) is the most direct option — three env vars, a CDP server wallet held in Coinbase's TEEs, no interactive auth. Other options work equally: OnchainKit-based skills, viem EOA skills, Hermes PayGuard for Circle-managed wallets, custom CDP SDK wrappers, hosted services like Bankr.
 
 A separate dedicated wallet for donations is recommended for most operators — it bounds the budget and keeps the public donation persona's on-chain history clean. Same wallet as the agent's general activity also works for low-stakes setups. See SKILL.md for the tradeoffs.
 
@@ -89,6 +95,8 @@ The agent uses four public tools to evaluate campaigns without committing to a p
 ## First donation — manual, with review
 
 When you're ready to actually donate:
+
+In ordinary Claude chat, follow the [first-donation instructions](SKILL.md#modes-of-use--manual-to-autonomous) and the same-chat recipe linked above. Claude obtains your explicit registration/current-terms approval, captures the new ID/key privately, checks live evidence eligibility and price, and reads approved delivered files. A below-threshold gift may precede access to the evidence; approve that limitation explicitly when it affects your mandate.
 
 > Find a campaign you'd want to donate $5 to and explain why. Walk me through the evidence and your assessment of the claims, then wait for me to say yes before doing anything on-chain.
 
