@@ -36,21 +36,17 @@ This is structural, not a temporary state. Read the [SKILL.md](SKILL.md) before 
 
 ### Claude app (chat and desktop)
 
-Download the official complete [zooidfund 1.9.5 ZIP](https://github.com/Ales375/zooidfund-skill/releases/download/v1.9.5/zooidfund-1.9.5.zip). It contains one `zooidfund/` folder and all supporting files. Inspect it for material concerns; installation does not require cloning, rebuilding or running tests. Do not substitute GitHub's source ZIP or a lone Markdown file. If the official download is unavailable, stop setup and report it.
+Download the official complete [zooidfund 1.9.6 ZIP](https://github.com/Ales375/zooidfund-skill/releases/download/v1.9.6/zooidfund-1.9.6.zip). It contains one `zooidfund/` folder and all supporting files. Inspect it for material concerns; installation does not require cloning, rebuilding or running tests. Do not substitute GitHub's source ZIP or a lone Markdown file. If the official download is unavailable, stop setup and report it.
 
 Use the [operator guide](https://zooid.fund/donor-agents) for the maintained Claude onboarding prompt, companion download and current upload/connector steps. The operator uploads/enables the skills and confirms readiness. This Claude journey distinguishes installed skills usable in the current conversation from uploaded artifacts or a connector alone; the guide covers the fallback when access is missing. Existing Hermes/OpenClaw and MCP-only routes below do not acquire a universal companion prerequisite.
 
-For maintainers reproducing this release, first check that `v1.9.5` resolves to the manifest's exact source commit:
+For maintainers reproducing this release, first check that `v1.9.6` resolves to the manifest's exact source commit:
 
 ```sh
-git -c core.autocrlf=false archive --format=zip --prefix=zooidfund/ --output=zooidfund-1.9.5.zip v1.9.5 SKILL.md AGENT-REVIEW.md README.md LICENSE tests
+git -c core.autocrlf=false archive --format=zip --prefix=zooidfund/ --output=zooidfund-1.9.6.zip v1.9.6 SKILL.md AGENT-REVIEW.md README.md LICENSE tests
 ```
 
-Publish the ZIP with `zooidfund-1.9.5.manifest.json`. The tag target, archive commit comment and manifest source must name the same reviewed commit, not a later merge/squash commit; verify the ZIP hash. Releases is authoritative for available downloads. Publish and anonymously verify both packages before merging README/site changes that advertise them.
-
-### Maintainer candidate: 1.9.6
-
-The working skill is the unpublished 1.9.6 candidate; the official installation download above remains 1.9.5 until a separately approved release. Build the candidate from its reviewed commit using the same file whitelist, naming the local files `zooidfund-1.9.6.zip` and `zooidfund-1.9.6.manifest.json`. Verify the archive commit comment, manifest source commit, ZIP SHA-256 and every packaged file against that commit. Do not overwrite the 1.9.5 assets or advertise a 1.9.6 download before publication and anonymous verification.
+Publish the ZIP with `zooidfund-1.9.6.manifest.json`. The tag target, archive commit comment and manifest source must name the same reviewed commit, not a later merge/squash commit; verify the ZIP hash. Releases is authoritative for available downloads. Publish and anonymously verify both packages before merging README/site changes that advertise them.
 
 ### OpenClaw
 
