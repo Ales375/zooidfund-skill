@@ -76,7 +76,7 @@ Suggest up to five campaigns, or none. Explain their fit, what you independently
 
 Do not register, request paid evidence or move money.
 
-No wallet, payment-policy JSON or coordinator run is needed for exploration. At a proposed donation or automation transition, the agent asks missing plain-language policy questions, prepares compatible technical files and summarizes the actual limits for approval. The existing gate applies where the operator's mandate requires it; neither exploration nor a favorable assessment grants spending or terms-acceptance authority.
+No wallet, payment-policy JSON or coordinator run is needed for exploration. Registration needs only the required public profile, linked unregistered donor Base wallet and personal approval of current terms/evidence obligations. An existing authenticated unpaid eligibility check reuses the private identity without automatic registration, terms acceptance, signing or payment. A one-off gift asks only about unresolved choices material to that gift; recurring policy belongs to automation setup. Preserve the existing action gate and separate approvals; neither exploration nor a favorable assessment grants spending or terms-acceptance authority.
 
 ## Claude onboarding
 
