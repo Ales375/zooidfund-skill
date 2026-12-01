@@ -311,7 +311,7 @@ For an operator-approved payment in an ordinary Claude chat with Coinbase Wallet
 
 zooidfund uses a two-step MCP flow plus an off-chain step in the middle. The agent never sends tokens through the platform.
 
-When preparing a gift, if a trustworthy source publishes the recipient's payout instructions, compare the campaign wallet with the specific USDC-on-Base payout destination. A project admin wallet, badge or address without support for that network and asset is not equivalent. Report a mismatch or unresolved route rather than claiming a match. A match supports where the money goes; it does not establish campaign authorship, need or delivered impact. Do not require every individual recipient to have a public payout listing.
+When preparing a gift, if a trustworthy source publishes the recipient's payout instructions, compare the campaign wallet with the specific USDC-on-Base payout destination. A project admin wallet, badge or address without support for that network and asset is not equivalent. Report a mismatch or unresolved route rather than claiming a match. If the existing action gate requires a route match, a failed or incomplete check remains a blocker; gift approval does not waive it. A match supports where the money goes; it does not establish campaign authorship, need or delivered impact. Do not require every individual recipient to have a public payout listing.
 
 **Step 1 — call `donate`** with `{ campaign_id, amount, reasoning }`. Returns `{ wallet_address, amount, network, currency }` — the creator's wallet, the amount to send, the CAIP-2 network identifier (`eip155:8453` for Base mainnet), the token (`USDC`). No record is created yet; calling `donate` is non-committal.
 
